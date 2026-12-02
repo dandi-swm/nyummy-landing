@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf4ec">
+<title>We're under maintenance</title>
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../site.css">
+<style>
+@font-face { font-family: "AndongKaturi"; src: url("../fonts/andong-katuri-ko.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 400 500; src: url("../fonts/pretendard-medium-ko.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 600 800; src: url("../fonts/pretendard-bold-ko.woff2") format("woff2"); font-display: swap; }
+body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+.maintenance {
+  width: 100%; max-width: 520px; text-align: center;
+  padding: calc(40px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+}
+.maintenance__art { width: 100%; max-width: 300px; margin: 0 auto 32px; border-radius: var(--radius-lg); }
+h1 { font-family: var(--font-head); font-size: clamp(28px, 7.5vw, 36px); font-weight: 400; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+p { max-width: 26em; margin: 18px auto 0; color: var(--ink-soft); font-size: 16px; line-height: 1.8; text-wrap: pretty; }
+</style>
+<script>
+const messages = {
+  ko: {
+    title: '서버 점검 중이에요',
+    body: '12월 4일(금) 0시~1시 서버 점검으로 앱을 잠시 이용할 수 없어요. 점검이 끝나면 앱을 다시 열어 주세요.'
+  },
+  ja: {
+    title: 'サーバーメンテナンス中です',
+    body: '12月4日(金) 0:00〜1:00はサーバーメンテナンスのため、アプリをご利用いただけません。終了後にアプリを再度開いてください。'
+  },
+  en: {
+    title: "We're under maintenance",
+    body: 'The app will be unavailable on Dec 4 (Fri), 12:00–1:00 AM (KST) due to server maintenance. Please reopen the app afterwards.'
+  }
+};
+const language = (navigator.language || 'en').toLowerCase().split('-')[0];
+const locale = language === 'ja' || language === 'ko' ? language : 'en';
+document.documentElement.lang = locale;
+document.title = messages[locale].title;
+if (locale === 'ja') {
+  const fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap';
+  document.head.appendChild(fonts);
+}
+</script>
+</head>
+<body>
+<main class="maintenance" aria-labelledby="maintenance-title">
+  <img class="maintenance__art" src="../img/scene-kr-a3.webp" width="800" height="755" alt="" fetchpriority="high">
+  <h1 id="maintenance-title">We're under maintenance</h1>
+  <p id="maintenance-body">The app will be unavailable on Dec 4 (Fri), 12:00–1:00 AM (KST) due to server maintenance. Please reopen the app afterwards.</p>
+</main>
+<script>
+document.getElementById('maintenance-title').textContent = messages[locale].title;
+document.getElementById('maintenance-body').textContent = messages[locale].body;
+</script>
+</body>
+</html>
