@@ -30,15 +30,15 @@ html[lang="ko"] p { word-break: keep-all; }
 const messages = {
   ko: {
     title: '서버 점검 중이에요',
-    body: '12월 4일(금) 0시~1시 서버 점검으로 앱을 잠시 이용할 수 없어요. 점검이 끝나면 앱을 다시 열어 주세요.'
+    body: '12월 3일(목) 0시~1시 서버 점검으로 앱을 잠시 이용할 수 없어요. 점검이 끝나면 앱을 다시 열어 주세요.'
   },
   ja: {
     title: 'サーバーメンテナンス中です',
-    body: '12月4日(金) 0:00〜1:00はサーバーメンテナンスのため、アプリをご利用いただけません。終了後にアプリを再度開いてください。'
+    body: '12月3日(木) 0:00〜1:00はサーバーメンテナンスのため、アプリをご利用いただけません。終了後にアプリを再度開いてください。'
   },
   en: {
     title: "We're under maintenance",
-    body: 'The app will be unavailable on Dec 4 (Fri), 12:00–1:00 AM (KST) due to server maintenance. Please reopen the app afterwards.'
+    body: 'The app will be unavailable on Dec 3 (Thu), 12:00–1:00 AM (KST) due to server maintenance. Please reopen the app afterwards.'
   }
 };
 // 앱이 ?lang=ko|ja|en 으로 앱 언어를 넘기면 그 값을 먼저 쓴다(브라우저 언어가 앱 언어와 다를 수 있다).
@@ -59,7 +59,7 @@ if (locale === 'ja') {
 <main class="maintenance" aria-labelledby="maintenance-title">
   <img class="maintenance__art" src="../img/scene-kr-a3.webp" width="800" height="755" alt="" fetchpriority="high">
   <h1 id="maintenance-title">We're under maintenance</h1>
-  <p id="maintenance-body">The app will be unavailable on Dec 4 (Fri), 12:00–1:00 AM (KST) due to server maintenance. Please reopen the app afterwards.</p>
+  <p id="maintenance-body">The app will be unavailable on Dec 3 (Thu), 12:00–1:00 AM (KST) due to server maintenance. Please reopen the app afterwards.</p>
 </main>
 <script>
 document.getElementById('maintenance-title').textContent = messages[locale].title;
