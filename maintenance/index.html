@@ -20,6 +20,8 @@ body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center
 h1 { font-family: var(--font-body); font-size: clamp(28px, 7.5vw, 36px); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
 /* The bundled Korean fonts are subsets; use a complete Korean font for this heading. */
 html[lang="ko"] h1 { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+html[lang="ja"] h1 { font-size: clamp(24px, 7.5vw, 30px); }
+.maintenance__title-part { display: inline-block; white-space: nowrap; }
 p { max-width: 26em; margin: 18px auto 0; color: var(--ink-soft); font-size: 16px; line-height: 1.8; text-wrap: pretty; }
 html[lang="ko"] p { word-break: keep-all; }
 .maintenance__phrase { display: inline-block; }
@@ -60,6 +62,14 @@ if (locale === 'ja') {
 <script>
 document.getElementById('maintenance-title').textContent = messages[locale].title;
 document.getElementById('maintenance-body').textContent = messages[locale].body;
+if (locale === 'ja') {
+  document.getElementById('maintenance-title').replaceChildren(...['サーバーメンテナンス', '中です'].map(part => {
+    const phrase = document.createElement('span');
+    phrase.className = 'maintenance__title-part';
+    phrase.textContent = part;
+    return phrase;
+  }));
+}
 if (locale === 'ko') {
   const body = document.getElementById('maintenance-body');
   body.replaceChildren(...messages.ko.body.split(/(이용할 수 없어요\.)/).map(part => {
