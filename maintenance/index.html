@@ -9,7 +9,6 @@
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="stylesheet" href="../site.css">
 <style>
-@font-face { font-family: "AndongKaturi"; src: url("../fonts/andong-katuri-ko.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Pretendard"; font-weight: 400 500; src: url("../fonts/pretendard-medium-ko.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Pretendard"; font-weight: 600 800; src: url("../fonts/pretendard-bold-ko.woff2") format("woff2"); font-display: swap; }
 body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
@@ -18,8 +17,12 @@ body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center
   padding: calc(40px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
 }
 .maintenance__art { width: 100%; max-width: 300px; margin: 0 auto 32px; border-radius: var(--radius-lg); }
-h1 { font-family: var(--font-head); font-size: clamp(28px, 7.5vw, 36px); font-weight: 400; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-family: var(--font-body); font-size: clamp(28px, 7.5vw, 36px); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+/* The bundled Korean fonts are subsets; use a complete Korean font for this heading. */
+html[lang="ko"] h1 { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
 p { max-width: 26em; margin: 18px auto 0; color: var(--ink-soft); font-size: 16px; line-height: 1.8; text-wrap: pretty; }
+html[lang="ko"] p { word-break: keep-all; }
+.maintenance__phrase { display: inline-block; }
 </style>
 <script>
 const messages = {
@@ -43,7 +46,7 @@ document.title = messages[locale].title;
 if (locale === 'ja') {
   const fonts = document.createElement('link');
   fonts.rel = 'stylesheet';
-  fonts.href = 'https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap';
   document.head.appendChild(fonts);
 }
 </script>
@@ -57,6 +60,16 @@ if (locale === 'ja') {
 <script>
 document.getElementById('maintenance-title').textContent = messages[locale].title;
 document.getElementById('maintenance-body').textContent = messages[locale].body;
+if (locale === 'ko') {
+  const body = document.getElementById('maintenance-body');
+  body.replaceChildren(...messages.ko.body.split(/(이용할 수 없어요\.)/).map(part => {
+    if (part !== '이용할 수 없어요.') return document.createTextNode(part);
+    const phrase = document.createElement('span');
+    phrase.className = 'maintenance__phrase';
+    phrase.textContent = part;
+    return phrase;
+  }));
+}
 </script>
 </body>
 </html>
