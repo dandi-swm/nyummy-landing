@@ -1,24 +1,12 @@
-/* Nyummy landing (ko/ and jp/): falling snow, store order by device, Airbridge click event, gentle reveal.
+/* Nyummy landing (ko/ and jp/): falling snow, store order by device, gentle reveal.
    Every part is guarded: the page reads fully with this file missing or failing. */
 (function () {
   'use strict';
   var doc = document, html = doc.documentElement;
 
-  /* ---------- Airbridge: never let the SDK break a click */
-  doc.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-play], a[data-appstore]');
-    if (!a) return;
-    var name = a.hasAttribute('data-appstore') ? 'landing_appstore_click' : 'landing_play_click';
-    try { if (window.airbridge && window.airbridge.events && typeof window.airbridge.events.send === 'function') window.airbridge.events.send(name); } catch (err) {}
-  });
-
   /* ---------- iPhone / iPad: App Store pill first (no redirect; Android keeps Play first) */
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  /* phones use the Airbridge link (it picks the right store); desktop keeps the direct App Store href */
-  if (isIOS || /Android/i.test(ua)) {
-    doc.querySelectorAll('[data-mobile-href]').forEach(function (a) { a.href = a.getAttribute('data-mobile-href'); });
-  }
   if (isIOS) {
     doc.querySelectorAll('[data-appstore]').forEach(function (s) { s.parentNode.insertBefore(s, s.parentNode.firstChild); });
   }
